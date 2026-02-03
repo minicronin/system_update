@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Terminal</title>
+<style>
+  body {
+    background: black;
+    color: #00ff00;
+    font-family: monospace;
+    font-size: 16px;
+    padding: 20px;
+  }
+</style>
+</head>
+<body>
+<pre id="terminal"></pre>
+
+<script>
+const lines = [
+  "Connecting to remote host...",
+  "Bypassing firewall...",
+  "Access granted.",
+  "",
+  "User detected.",
+  "IP Address: 192.168.1.24",
+  "Operating System: Windows",
+  "",
+  "Downloading files...",
+  "Accessing webcam...",
+  "Accessing microphone...",
+  "",
+  "Just kidding 😎",
+  "Relax. This is a prank."
+];
+
+let i = 0;
+const terminal = document.getElementById("terminal");
+
+function typeLine() {
+  if (i < lines.length) {
+    terminal.textContent += lines[i] + "\n";
+    i++;
+    setTimeout(typeLine, 800);
+  }
+}
+
+typeLine();
+
+// auto fullscreen (works after click)
+document.body.onclick = () => {
+  document.documentElement.requestFullscreen();
+};
+</script>
+</body>
+</html>
